@@ -68,7 +68,7 @@ dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}dialog:
 <div id="app" hidden><nav id="nav"></nav><main id="main" tabindex="-1"></main></div>
 <dialog id="dlg" aria-label="Büyük görsel"><img alt=""></dialog>
 <script>
-const KEY="AsOyOpJq2hOixHY6WIiqb5WO6nYVVVsr/O1vWfxe1B8=",V="261224000934";let key,D;const cache={};const $=s=>document.querySelector(s);
+const KEY="CNstuOAkU31Jt9CAmeGPEbGWeweSEfR5c6uFjg2ZybY=",V="261224001247";let key,D;const cache={};const $=s=>document.querySelector(s);
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function load(n){if(cache[n])return cache[n];if(window.LOCAL)return cache[n]=b64(LOCAL[n]);const r=await fetch('v/'+n+'.bin?'+V);if(!r.ok)throw Error('net');const N=+r.headers.get('content-length'),rd=r.body.getReader(),ps=[];let g=0;
  for(;;){const {done,value}=await rd.read();if(done)break;ps.push(value);g+=value.length;if(!D&&N)$('#msg').textContent='Açılıyor… %'+Math.min(99,Math.round(g/N*100))}
@@ -86,7 +86,7 @@ async function route(){if(!D)return;let s=decodeURIComponent(location.hash.repla
  document.querySelectorAll('nav a.l').forEach(a=>a.getAttribute('href')==='#/'+s?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $('#nav').classList.remove('open');const i=D.order.indexOf(s),a=D.order[i-1],z=D.order[i+1];
  m.innerHTML=pg.h+`<div class="pager"><span>${i>0?`<a href="#/${a}">Önceki: ${D.pages[a].t}</a>`:''}</span><span>${z?`<a href="#/${z}">Sonraki: ${D.pages[z].t}</a>`:''}</span></div><footer>Son güncelleme: ${D.date}</footer>`;
- m.querySelectorAll('img[data-i]').forEach(e=>e.src=D.img[e.dataset.i]);scrollTo(0,0);if(route.n)m.focus({preventScroll:true});route.n=1;document.title=(s?pg.t+' · ':'')+D.title;
+ if(pg.g)json(pg.g).then(g=>m.querySelectorAll('img[data-i]').forEach(e=>{if(g[e.dataset.i])e.src=g[e.dataset.i]})).catch(()=>{});scrollTo(0,0);if(route.n)m.focus({preventScroll:true});route.n=1;document.title=(s?pg.t+' · ':'')+D.title;
  const sl=m.querySelector('[data-slides]');if(sl){sl.textContent='Slaytlar yükleniyor…';try{const x=await json(sl.dataset.slides);if(sl.isConnected)sl.innerHTML=x.map((u,n)=>`<img src="${u}" alt="${sl.dataset.alt} ${n+1}">`).join('')}catch(e){sl.textContent='Görseller yüklenemedi. Sayfayı yenileyip yeniden dene.'}}}
 addEventListener('hashchange',route);
 document.addEventListener('click',async e=>{const z=e.target.closest('[data-zoom]');if(z){const d=$('#dlg');d.firstChild.src=z.querySelector('img').src;d.firstChild.alt=z.querySelector('img').alt;d.showModal();return}
