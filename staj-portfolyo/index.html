@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>Portfolyo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Figtree:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1C2A48;--mut:#50607F;--sky:#E4F1FB;--paper:#fff;--line:#CBDDEB;--blue:#2468CC;--flag:#FFBF00;--flag-l:#FFF1C7;--blue-l:#DCE9FC;--pur:#7443D6;--grass:#2F7D3B}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.65 Figtree,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;font-weight:700;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,50px);margin:0 0 22px;max-width:19ch}h2{font-size:27px;margin:52px 0 12px}h3{font-size:20px;margin:34px 0 8px}
+p{margin:0 0 15px}a{color:var(--blue);text-underline-offset:3px}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button{font:inherit;cursor:pointer}
+#gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--sky)}
+#gate>div{width:min(440px,100%)}#gate label{display:block;margin-bottom:10px}
+#gate input{width:100%;font:inherit;padding:13px 15px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
+#gate button{margin-top:12px;width:100%;padding:13px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:700}
+#gate button:disabled{opacity:.6}#msg{min-height:28px;margin:12px 0 0}
+#app{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+nav{position:sticky;top:0;height:100vh;overflow:auto;background:var(--sky);padding:28px 14px}
+nav .brand{font:700 21px/1.2 "Bricolage Grotesque",sans-serif;color:inherit;text-decoration:none;display:block;padding:0 12px 2px}
+nav small{display:block;padding:0 12px 10px;font-size:15px;color:var(--mut)}nav b{display:block;font-size:14.5px;color:var(--mut);margin:18px 12px 3px;font-weight:600}
+nav a.l{display:block;color:var(--ink);text-decoration:none;padding:5px 12px;border-radius:7px;font-size:16px;line-height:1.35}
+nav a.l:hover{background:#fff}nav a.l[aria-current]{background:var(--blue);color:#fff;font-weight:600}
+#menu{display:none}
+main{padding:60px clamp(20px,5vw,76px) 80px;max-width:1120px;width:100%}main:focus,main:focus-visible{outline:0}
+main>p,main>ul,.lead{max-width:70ch}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,60px);align-items:center;margin-bottom:26px}
+.hero p{max-width:46ch}.who{color:var(--mut);font-size:16px}
+.stacks{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:var(--sky);padding:26px 22px 34px;border-radius:18px;align-items:start}
+.stack{list-style:none;margin:0;padding:0}.stack li{position:relative;padding:15px 14px 13px;color:#fff;background:var(--blue);border-radius:6px;margin-top:3px;font-weight:600;line-height:1.3;font-size:16.5px}
+.stack li:after{content:"";position:absolute;left:20px;bottom:-8px;width:24px;height:9px;background:inherit;border-radius:0 0 6px 6px;z-index:1}
+.stack li:last-child:after{display:none}.stack li span{display:block;font-weight:400;font-size:15px}
+.stack li.f{background:var(--flag);color:var(--ink);border-radius:20px 20px 6px 6px}.stack li.k{background:var(--pur)}
+.cap{color:var(--mut);font-size:16px;max-width:none}
+.dot{display:inline-block;width:13px;height:13px;border-radius:3px;background:var(--pur);vertical-align:-1px;margin-right:4px}
+.docs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px;padding:0;list-style:none}
+.docs a,.dl{display:inline-block;background:var(--blue-l);color:var(--ink);border:0;border-radius:9px;padding:10px 16px;font-weight:600;text-decoration:none}.docs a:hover,.dl:hover{background:var(--blue);color:#fff}.dl{margin:0 0 24px}
+.tw{overflow-x:auto;margin:18px 0 26px}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5}th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);min-width:118px}
+th{border-bottom:2px solid var(--ink)}th.e1{background:var(--flag-l);border-bottom-color:var(--flag)}th.e2{background:var(--blue-l);border-bottom-color:var(--blue)}
+td:first-child{font-weight:600}td.n{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:60px}
+.figs{display:flex;flex-wrap:wrap;gap:14px;margin:24px 0 30px}figure{margin:0;flex:var(--r) 1 calc(var(--r)*250px);max-width:calc(var(--r)*430px)}
+figure button{border:0;padding:0;background:none;width:100%;display:block}figure img{width:100%;aspect-ratio:var(--r);display:block;border-radius:8px;background:var(--sky)}
+figcaption{font-size:15px;line-height:1.4;color:var(--mut);margin-top:6px}
+.sonuc{display:grid;gap:14px;background:var(--sky);border-radius:14px;padding:20px 22px;margin:18px 0 22px;max-width:760px}.sonuc p{display:grid;grid-template-columns:210px auto 1fr;gap:8px 20px;align-items:center;margin:0}
+.say{display:flex;gap:5px}.say i{width:24px;height:24px;border-radius:5px;border:2px solid var(--blue);background:#fff}.say i.d{background:var(--blue)}
+.kart figure{flex:0 1 230px}.weeks{list-style:none;margin:26px 0;padding:0;max-width:860px}.weeks li{display:grid;grid-template-columns:120px 1fr;gap:22px;padding:0 0 30px;position:relative}
+.weeks li:before{content:"";position:absolute;left:127px;top:10px;bottom:-10px;border-left:2px dashed var(--line)}.weeks li:last-child:before{display:none}
+.weeks time{font-weight:700;line-height:1.35}.weeks time span{display:block;font-weight:400;color:var(--mut);font-size:15.5px}
+.weeks .w{padding-left:16px;position:relative}.weeks .w:before{content:"";position:absolute;left:-22px;top:7px;width:14px;height:14px;border-radius:4px;background:var(--blue)}
+.weeks .ep1 .w:before{background:var(--flag)}.weeks .bos .w:before{background:#fff;border:2px solid var(--line)}.weeks .bos .w{color:var(--mut)}
+.weeks p{margin:0 0 4px}.weeks .s,.weeks .e{color:var(--mut);font-size:15.5px}
+.note{color:var(--mut);font-size:16px}.ref p{padding-left:28px;text-indent:-28px;overflow-wrap:anywhere}
+.doc{border-top:4px solid var(--ink);padding-top:30px}.doc p{max-width:72ch}
+.game{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:var(--sky);display:block;margin:0 0 14px}
+.slides img{width:100%;display:block;border-radius:8px;margin:0 0 18px;border:1px solid var(--line)}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:64px;padding-top:20px;border-top:1px solid var(--line)}.pager span:last-child{text-align:right}
+footer{margin-top:22px;color:var(--mut);font-size:15px}
+dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}dialog::backdrop{background:rgba(28,42,72,.9)}dialog img{max-width:94vw;max-height:92vh;border-radius:8px;display:block}
+[hidden]{display:none!important}
+@media(max-width:1180px){.hero{grid-template-columns:1fr}}
+@media(max-width:900px){#app{display:block}nav{position:static;height:auto;padding:16px 8px}#menu{display:block;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:9px 18px;font-weight:600;margin:4px 12px}nav .links{display:none}nav.open .links{display:block}main{padding-top:34px}}
+@media(max-width:560px){.sonuc p{grid-template-columns:1fr}.kart{gap:14px 10px}.kart figure{flex:0 1 calc(50% - 5px)}.stacks{padding:18px 12px 24px;gap:10px}.stack li{font-size:15.5px;padding:12px 10px}.weeks li{grid-template-columns:1fr;gap:4px}.weeks li:before{left:6px;top:36px}.weeks .w{padding-left:26px}.weeks .w:before{left:0}figure{max-width:100%}.lb,.lb tbody,.lb tr,.lb td{display:block;width:100%}.lb tr:first-child{display:none}.lb tr{padding:14px 0;border-bottom:1px solid var(--line)}.lb td{border:0;padding:3px 0;white-space:normal}.lb td:first-child{font-size:18px}.lb td+td:before{content:attr(data-l) ": ";color:var(--mut);font-weight:600}.game{aspect-ratio:4/3}}
+</style></head><body>
+<div id="gate"><div id="f"><h1>Staj Portfolyosu</h1><p id="msg" role="status">Açılıyor…</p><button id="b" class="dl" hidden>Yeniden dene</button></div></div>
+<div id="app" hidden><nav id="nav"></nav><main id="main" tabindex="-1"></main></div>
+<dialog id="dlg" aria-label="Büyük görsel"><img alt=""></dialog>
+<script>
+const KEY="EIOcMBrLL6tgBlDzsatxL2Bi27390/GxpYw+SNR5Q24=",V="261224000223";let key,D;const cache={};const $=s=>document.querySelector(s);
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function load(n){if(cache[n])return cache[n];if(window.LOCAL)return cache[n]=b64(LOCAL[n]);const r=await fetch('v/'+n+'.bin?'+V);if(!r.ok)throw Error('net');const N=+r.headers.get('content-length'),rd=r.body.getReader(),ps=[];let g=0;
+ for(;;){const {done,value}=await rd.read();if(done)break;ps.push(value);g+=value.length;if(!D&&N)$('#msg').textContent='Açılıyor… %'+Math.min(99,Math.round(g/N*100))}
+ const a=new Uint8Array(g);let o=0;for(const x of ps){a.set(x,o);o+=x.length}
+ return cache[n]=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12)},key,a.slice(12)))}
+const json=async n=>JSON.parse(new TextDecoder().decode(await load(n)));
+async function open_(){$('#b').hidden=true;$('#msg').textContent='Açılıyor…';
+ try{if(!window.LOCAL)key=await crypto.subtle.importKey('raw',b64(KEY),'AES-GCM',false,['decrypt']);D=await json('core');
+  document.title=D.title;$('#gate').hidden=true;$('#app').hidden=false;nav();route()}
+ catch(e){$('#msg').textContent='Sayfa yüklenemedi. Bağlantını kontrol edip yeniden dene.';$('#b').hidden=false}}
+function nav(){let h=`<a class="brand" href="#/">${D.brand}</a><small>${D.sub}</small><button id="menu" aria-expanded="false">Menü</button><div class="links">`;
+ for(const g of D.nav){h+=`<b>${g.t}</b>`;for(const s of g.p)h+=`<a class="l" href="#/${s}">${D.pages[s].t}</a>`}
+ $('#nav').innerHTML=h+'</div>';$('#menu').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)}}
+async function route(){if(!D)return;let s=decodeURIComponent(location.hash.replace(/^#\/?/,''));if(!D.pages[s])s='';const pg=D.pages[s],m=$('#main');
+ document.querySelectorAll('nav a.l').forEach(a=>a.getAttribute('href')==='#/'+s?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('#nav').classList.remove('open');const i=D.order.indexOf(s),a=D.order[i-1],z=D.order[i+1];
+ m.innerHTML=pg.h+`<div class="pager"><span>${i>0?`<a href="#/${a}">Önceki: ${D.pages[a].t}</a>`:''}</span><span>${z?`<a href="#/${z}">Sonraki: ${D.pages[z].t}</a>`:''}</span></div><footer>Son güncelleme: ${D.date}</footer>`;
+ m.querySelectorAll('img[data-i]').forEach(e=>e.src=D.img[e.dataset.i]);scrollTo(0,0);if(route.n)m.focus({preventScroll:true});route.n=1;document.title=(s?pg.t+' · ':'')+D.title;
+ const sl=m.querySelector('[data-slides]');if(sl){sl.textContent='Slaytlar yükleniyor…';try{const x=await json(sl.dataset.slides);if(sl.isConnected)sl.innerHTML=x.map((u,n)=>`<img src="${u}" alt="${sl.dataset.alt} ${n+1}">`).join('')}catch(e){sl.textContent='Görseller yüklenemedi. Sayfayı yenileyip yeniden dene.'}}}
+addEventListener('hashchange',route);
+document.addEventListener('click',async e=>{const z=e.target.closest('[data-zoom]');if(z){const d=$('#dlg');d.firstChild.src=z.querySelector('img').src;d.firstChild.alt=z.querySelector('img').alt;d.showModal();return}
+ if(e.target.closest('dialog')){$('#dlg').close();return}
+ const d=e.target.closest('[data-pdf]');if(d){const t=d.textContent;d.disabled=true;d.textContent='Hazırlanıyor…';try{const u=URL.createObjectURL(new Blob([await load(d.dataset.pdf)],{type:'application/pdf'}));const a=document.createElement('a');a.href=u;a.download=d.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);d.textContent=t}catch(x){d.textContent='İndirilemedi, yeniden dene'}d.disabled=false}});
+$('#b').onclick=open_;open_();
+</script></body></html>
