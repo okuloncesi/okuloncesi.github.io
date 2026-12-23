@@ -68,7 +68,7 @@ dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}dialog:
 <div id="app" hidden><nav id="nav"></nav><main id="main" tabindex="-1"></main></div>
 <dialog id="dlg" aria-label="Büyük görsel"><img alt=""></dialog>
 <script>
-const KEY="CNstuOAkU31Jt9CAmeGPEbGWeweSEfR5c6uFjg2ZybY=",V="261224001247";let key,D;const cache={};const $=s=>document.querySelector(s);
+const KEY="nbTO5gUAG2rf3Q6tSOmtmvE6U+GPm1CqEy3daK80Rdw=",V="261224014245";let key,D;const cache={};const $=s=>document.querySelector(s);
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function load(n){if(cache[n])return cache[n];if(window.LOCAL)return cache[n]=b64(LOCAL[n]);const r=await fetch('v/'+n+'.bin?'+V);if(!r.ok)throw Error('net');const N=+r.headers.get('content-length'),rd=r.body.getReader(),ps=[];let g=0;
  for(;;){const {done,value}=await rd.read();if(done)break;ps.push(value);g+=value.length;if(!D&&N)$('#msg').textContent='Açılıyor… %'+Math.min(99,Math.round(g/N*100))}
